@@ -1,0 +1,70 @@
+output_dir: results/main
+sessions_per_cell: 20
+rounds: 25
+framings: [standard, relabeled]
+max_retries: 2
+concurrency: 6
+seed: 7
+mixed_matchups: false
+
+families:
+  claude:
+    provider: anthropic
+    model: claude-sonnet-5
+    max_tokens: 8192
+    levels:
+      off:
+        thinking: {type: disabled}
+      low:
+        thinking: {type: adaptive, display: summarized}
+        output_config: {effort: low}
+      medium:
+        thinking: {type: adaptive, display: summarized}
+        output_config: {effort: medium}
+      high:
+        thinking: {type: adaptive, display: summarized}
+        output_config: {effort: high}
+
+  gpt5:
+    provider: openai
+    model: gpt-5
+    max_tokens: 8192
+    levels:
+      off:
+        reasoning_effort: minimal
+      low:
+        reasoning_effort: low
+      high:
+        reasoning_effort: high
+
+  deepseek:
+    provider: deepseek
+    model: deepseek-v4-pro
+    max_tokens: 8192
+    levels:
+      off:
+        extra_body: {thinking: {type: disabled}}
+      high:
+        reasoning_effort: high
+        extra_body: {thinking: {type: enabled}}
+
+  qwen:
+    provider: qwen
+    model: qwen3.7-plus
+    max_tokens: 8192
+    levels:
+      off:
+        extra_body: {enable_thinking: false}
+      on:
+        extra_body: {enable_thinking: true}
+
+  qwen_8b:
+    enabled: false
+    provider: qwen
+    model: qwen3-8b
+    max_tokens: 8192
+    levels:
+      off:
+        extra_body: {enable_thinking: false}
+      on:
+        extra_body: {enable_thinking: true}
