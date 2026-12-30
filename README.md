@@ -56,11 +56,3 @@ Payoffs (A, B): both choose Opera or Option A gives (2, 1), both choose Football
 - `usage.csv`: token and latency means per family and level, for cost extrapolation from a pilot.
 - `sessions.csv`, `report.md`, figures.
 
-## Notes
-
-- Model ids and effort values in the config follow the provider docs at the time of writing. Check each family with one real call before a full run.
-- Current Claude and DeepSeek models reason by default, so off arms send an explicit disable. The manipulation check exists to catch that failing.
-- For gpt-5, off maps to minimal effort, the lowest that model accepts. gpt-5.1 and later accept none.
-- Claude traces come back as summaries, GPT traces are not returned, DeepSeek and Qwen return full reasoning content.
-- No temperature is set for any provider.
-- The code in this repository was written by Claude (Anthropic) with the project author directing the design.
